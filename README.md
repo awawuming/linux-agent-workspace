@@ -22,3 +22,9 @@
 不修改 Windows、分区/EFI、驱动、网络安全设置；默认不安装 Docker、本地大模型、CUDA Toolkit、完整深度学习依赖。保留既有 Windows 工作环境及主控 AI 讨论后写任务提示词的模式。
 
 此仓库只提供环境部署与治理规范，尚未在目标 Ubuntu 上执行。
+
+## 只读核对技能副本
+
+在仓库根目录执行 `python3 scripts/skill_inventory.py .opencode/skills`。可按需追加已知技能根目录，如 `"$HOME/.claude/skills" "$HOME/.agents/skills"`。仅扫描各根目录下一层的 SKILL.md，不安装、执行或删除技能。输出中的 root1、root2 按传参顺序编号，目录名可能涉及个人信息，结果仅供本地查看。
+
+按文件头的简单 name 字段分组，按 SKILL.md 原始字节比较。同名不同内容需人工检查，换行差异也会计入，附属脚本不参与比较。退出码 0 表示扫描完整且无同名差异，1 表示发现差异，2 表示有跳过项或参数有误。遇到链接、不可读目录、缺失文件或不支持的文件头时先检查 skipped。运行测试用 `python3 -m unittest discover -s tests`。
